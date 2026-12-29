@@ -37,8 +37,15 @@ def current_user(
         )
         return decoded["uid"]
 
-    except Exception:
-        raise HTTPException(401, "Invalid or expired login.")
+    except Exception as e:
+     print(
+        "Firebase Auth Error:",
+        type(e).__name__,
+        "| Code:",
+        getattr(e, "code", None),
+        flush=True,
+    )
+    raise HTTPException(401, "Invalid or expired login.")
 
 
 def storage_config():
