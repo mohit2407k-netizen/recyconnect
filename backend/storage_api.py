@@ -119,7 +119,7 @@ def upload_photo(
         )
 
         if not 200 <= response.status_code < 300:
-            print("Storage upload status:", response.status_code)
+            print("Supabase upload error:", response.status_code, response.text.replace(key, "[REDACTED]")[:500], flush=True)
             raise HTTPException(502, "Photo upload failed.")
 
     except requests.RequestException:
