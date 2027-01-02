@@ -7,9 +7,11 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from google import genai
 from google.genai import types
 from payment_test import router as payment_router
+from storage_api import router as storage_router
 
 app = FastAPI(title="RecyConnect AI")
 app.include_router(payment_router)
+app.include_router(storage_router)
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 if not API_KEY:
